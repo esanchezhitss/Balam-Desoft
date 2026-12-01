@@ -51,6 +51,11 @@ export async function getCurrentUser() {
   return { id: session.user.id, email: session.user.email };
 }
 
+export function isAdmin(user: { email: string }) {
+  const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return Boolean(adminEmail && user.email.toLowerCase() === adminEmail);
+}
+
 export async function deleteCurrentSession() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;

@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@inquirer/prompts": "^7.3.2",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
