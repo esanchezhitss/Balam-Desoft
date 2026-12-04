@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, LockKeyhole, Mail } from "lucide-react";
 
-export default function CreateAccountForm() {
+export default function CreateAccountForm({ endpoint = "/api/auth/create-user" }: { endpoint?: string }) {
   const [notice, setNotice] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -20,7 +20,7 @@ export default function CreateAccountForm() {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch("/api/auth/create-user", {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

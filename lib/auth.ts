@@ -2,7 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
-const SESSION_DURATION_MS = 8 * 60 * 60 * 1000;
+const SESSION_DURATION_MS = 3 * 60 * 1000;
 const SESSION_COOKIE = process.env.NODE_ENV === "production"
   ? "__Host-balam-session"
   : "balam-session";
@@ -13,8 +13,8 @@ function hashToken(token: string) {
 
 export async function createSession(userId: string, remember: boolean) {
   const token = randomBytes(32).toString("base64url");
-  const duration = remember ? 30 * 24 * 60 * 60 * 1000 : SESSION_DURATION_MS;
-  const expiresAt = new Date(Date.now() + duration);
+  void remember;
+  const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
 
   await prisma.session.create({
     data: { tokenHash: hashToken(token), userId, expiresAt },

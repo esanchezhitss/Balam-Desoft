@@ -1,0 +1,6 @@
+export const PAGO_PENDIENTE = "PENDIENTE";
+export const PAGO_CANCELADO = "CANCELADO";
+export const PAGO_PAGADO = "PAGADO";
+
+export const RECIBO_PENDIENTE = "PENDIENTE";
+export const RECIBO_TERMINADO = "TERMINADO";

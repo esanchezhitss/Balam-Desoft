@@ -13,8 +13,89 @@ model User {
   passwordHash String    @map("password_hash") @db.VarChar(60)
   createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
   sessions     Session[]
+  recibos      Recibo[]
+  dRecibos     DRecibo[]
 
   @@map("users")
+}
+
+model Cliente {
+  id              Int      @id @default(autoincrement()) @map("id_cliente")
+  nombre          String   @db.VarChar(100)
+  apellidoPaterno String   @map("apellido_paterno") @db.VarChar(100)
+  apellidoMaterno String?  @map("apellido_materno") @db.VarChar(100)
+  direccion       String?  @db.VarChar(100)
+  telefono        String?  @db.VarChar(20)
+  referencias     String?  @db.VarChar(100)
+  telReferencia   String?  @map("tel_referencia") @db.VarChar(100)
+  curp            String?  @db.VarChar(18)
+  ine             String?  @db.VarChar(100)
+  recibos         Recibo[]
+
+  @@map("clientes")
+}
+
+model EstatusPago {
+  id          Int       @id @default(autoincrement()) @map("id_estatus_pago")
+  descripcion String    @db.VarChar(100)
+  dRecibos    DRecibo[]
+
+  @@map("c_estatus_pago")
+}
+
+model EstatusRecibo {
+  id          Int      @id @default(autoincrement()) @map("id_estatus_recibo")
+  descripcion String   @db.VarChar(100)
+  recibos     Recibo[]
+
+  @@map("c_estatus_recibo")
+}
+
+model PlanRenta {
+  id            Int      @id @default(autoincrement()) @map("id_plan_renta")
+  descPlan      String   @map("desc_plan") @db.VarChar(100)
+  numeroRecibos Int      @map("numero_recibos")
+  costoPlan     Decimal  @map("costo_plan") @db.Decimal(10, 2)
+  descuento     Decimal  @default(0) @db.Decimal(10, 2)
+  activo        Boolean  @default(true)
+  recibos       Recibo[]
+
+  @@map("c_planes_renta")
+}
+
+model Recibo {
+  id               Int           @id @default(autoincrement()) @map("id_recibo")
+  fechaContrato    DateTime      @map("fecha_contrato") @db.Date
+  fechaVencimiento DateTime      @map("fecha_vencimiento") @db.Date
+  costoTotalPagar  Decimal       @map("costo_total_pagar") @db.Decimal(10, 2)
+  idPlanRenta      Int           @map("id_plan_renta")
+  idCliente        Int           @map("id_cliente")
+  idEstatusRecibo  Int           @map("id_estatus_recibo")
+  idUsuario        String        @map("id_usuario")
+  planRenta        PlanRenta     @relation(fields: [idPlanRenta], references: [id])
+  cliente          Cliente       @relation(fields: [idCliente], references: [id])
+  estatusRecibo    EstatusRecibo @relation(fields: [idEstatusRecibo], references: [id])
+  usuario          User          @relation(fields: [idUsuario], references: [id])
+  detalles         DRecibo[]
+
+  @@unique([idCliente, idPlanRenta])
+  @@index([idCliente])
+  @@map("c_recibos")
+}
+
+model DRecibo {
+  id            Int         @id @default(autoincrement()) @map("id_d_recibo")
+  idRecibo      Int         @map("id_recibo")
+  fechaPago     DateTime?   @map("fecha_pago") @db.Date
+  idEstatusPago Int         @map("id_estatus_pago")
+  totalAPagar   Decimal     @map("total_a_pagar") @db.Decimal(10, 2)
+  idUsuario     String      @map("id_usuario")
+  recibo        Recibo      @relation(fields: [idRecibo], references: [id], onDelete: Cascade)
+  estatusPago   EstatusPago @relation(fields: [idEstatusPago], references: [id])
+  usuario       User        @relation(fields: [idUsuario], references: [id])
+
+  @@index([idRecibo])
+  @@map("d_recibos")
 }
 
 model Session {

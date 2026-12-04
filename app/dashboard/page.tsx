@@ -2,6 +2,7 @@ import { ArrowUpRight, LockKeyhole } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getCurrentUser, isAdmin } from "@/lib/auth";
 import LogoutButton from "@/app/dashboard/logout-button";
+import { resources } from "@/lib/resources";
 
 export const runtime = "nodejs";
 
@@ -34,6 +35,13 @@ export default async function DashboardPage() {
         {isAdmin(user) && (
           <p><a className="text-button" href="/dashboard/crear-cuenta">Crear una cuenta</a></p>
         )}
+        <nav className="crud-nav" aria-label="Catálogos y operación">
+          {Object.entries(resources).map(([key, resource]) => (
+            <a key={key} className="text-button" href={`/dashboard/${key}`}>{resource.title}</a>
+          ))}
+          <a className="text-button" href="/dashboard/historial">Historial de clientes</a>
+          <a className="text-button" href="/dashboard/resumen-pagos">Resumen de pagos</a>
+        </nav>
       </section>
       <footer className="dashboard-footer">© 2026 Balam Desoft</footer>
     </main>

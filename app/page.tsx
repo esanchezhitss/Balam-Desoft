@@ -139,7 +139,7 @@ export default function LoginPage() {
             <p className="form-notice" role="status" aria-live="polite">{notice}</p>
           </form>
 
-          <p className="signup-note">¿No tienes acceso? Contacta al administrador de tu equipo.</p>
+          <p className="signup-note">¿No tienes cuenta? <a className="text-button" href="/registro">Regístrate</a></p>
         </div>
 
         <div className="form-footer">
